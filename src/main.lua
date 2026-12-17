@@ -48,6 +48,7 @@ local function on_ready()
     DefaultArtemisRollOrder = {}
     DefaultHadesRarity = {}
     DefaultHadesRollOrder = {}
+    DefaultAthenaRollOrder = {}
     DefaultChaosRarity = {}
     DefaultRarityOrder = {}
     DefaultRarityReverseOrder = {}

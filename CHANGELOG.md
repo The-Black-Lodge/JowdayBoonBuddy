@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## Fixed
+
+- add rarity for athena, also allowing perfect rolls
+
 ## [1.1.0] - 2025-12-06
 
 ## Fixed

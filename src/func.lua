@@ -21,6 +21,7 @@ function getDefaults()
     DefaultArtemisRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityRollOrder)
     DefaultHadesRarity = game.ShallowCopyTable(game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityChances)
     DefaultHadesRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityRollOrder)
+    DefaultAthenaRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder)
     DefaultChaosRarity = game.ShallowCopyTable(game.LootSetData.Chaos.TrialUpgrade.BoonRaritiesOverride)
     DefaultRarityOrder = game.ShallowCopyTable(game.TraitRarityData.BoonRarityRollOrder)
     DefaultRarityReverseOrder = game.ShallowCopyTable(game.TraitRarityData.BoonRarityReverseRollOrder)
@@ -132,6 +133,7 @@ function public.adjustRarityValues()
     local hermes = config.HermesRarity
     local artemis = config.ArtemisRarity
     local hades = config.HadesRarity
+    local athena = config.AthenaRarity
     local chaos = config.ChaosRarity
 
     local rarityTable = {}
@@ -150,6 +152,9 @@ function public.adjustRarityValues()
     local reverseOrder = game.ShallowCopyTable(DefaultRarityReverseOrder)
     if heroic > 0 or min > 2 then reverseOrder = { "Legendary", "Duo", "Heroic", "Epic", "Rare", "Common" } end
 
+    -- athena's order is a little different due to gorgon amulet
+    local athenaOrder = game.ShallowCopyTable(DefaultAthenaRollOrder)
+
     -- we can't trust that the order has not been adulterated
     local upgradeOrder = { "Common", "Rare", "Epic", "Heroic" } -- game.ShallowCopyTable(DefaultRarityUpgradeOrder)
 
@@ -165,6 +170,7 @@ function public.adjustRarityValues()
         if perfect > 0 then
             table.insert(rarityOrder, "Perfect")
             table.insert(reverseOrder, 1, "Perfect")
+            table.insert(athenaOrder, "Perfect")
         end
         if perfectMod.config.AllowPerfectSacrifice then
             table.insert(upgradeOrder, "Perfect")
@@ -208,6 +214,11 @@ function public.adjustRarityValues()
     else
         game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityChances = game.ShallowCopyTable(DefaultHadesRarity)
         game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityRollOrder = game.ShallowCopyTable(DefaultHadesRollOrder)
+    end
+    if athena == true then
+        game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder = athenaOrder
+    else
+        game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder = game.ShallowCopyTable(DefaultAthenaRollOrder)
     end
     if chaos == true then
         game.LootSetData.Chaos.TrialUpgrade.BoonRaritiesOverride = rarityTable

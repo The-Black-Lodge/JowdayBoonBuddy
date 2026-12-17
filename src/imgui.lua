@@ -13,6 +13,7 @@ local previousConfig = {
     HermesRarity = nil,
     ArtemisRarity = nil,
     HadesRarity = nil,
+    AthenaRarity = nil,
     ChaosRarity = nil
 }
 
@@ -155,6 +156,14 @@ function drawMenu()
         adjustRarityValues()
     end
 
+    value, checked = rom.ImGui.Checkbox("Apply to Athena",
+        config.AthenaRarity)
+    if checked and value ~= previousConfig.AthenaRarity then
+        config.AthenaRarity = value
+        previousConfig.AthenaRarity = value
+        adjustRarityValues()
+    end
+
     value, checked = rom.ImGui.Checkbox("Apply to Chaos (Max Epic)",
         config.ChaosRarity)
     if checked and value ~= previousConfig.ChaosRarity then
@@ -184,6 +193,7 @@ function drawMenu()
         config.ArtemisRarity = false
         config.ChaosRarity = false
         config.HadesRarity = false
+        config.AthenaRarity = false
         config.NewSaveOverride = false
         
         -- Update previous config values to match reset values
@@ -198,7 +208,8 @@ function drawMenu()
         previousConfig.ArtemisRarity = config.ArtemisRarity
         previousConfig.ChaosRarity = config.ChaosRarity
         previousConfig.HadesRarity = config.HadesRarity
-        
+        previousConfig.AthenaRarity = config.AthenaRarity
+
         adjustRarityValues()
     end
 

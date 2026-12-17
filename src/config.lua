@@ -20,6 +20,7 @@ return {
   NewSaveOverride = false,
   ArtemisRarity = false,
   HadesRarity = false,
+  AthenaRarity = false,
   ChaosRarity = false
 }, {
   AlwaysAllowed = "Ignore all requirements (Book of Shadows, Insight Into Offerings)",
@@ -39,5 +40,6 @@ return {
   NewSaveOverride = "Removes the forced Common rarity from new saves. Default: false",
   ArtemisRarity = "Apply rarity chances to Artemis boons. Default: false",
   HadesRarity = "Apply rarity chances to Hades boons. Default: false",
+  AthenaRarity = "Apply rarity chances to Athena boons. Default: false",
   ChaosRarity = "Apply rarity chances to Chaos boons. Default: false"
 }
