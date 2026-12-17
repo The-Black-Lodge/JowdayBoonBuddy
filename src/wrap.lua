@@ -95,6 +95,20 @@ modutil.mod.Path.Override("IsRarityForcedCommon", function(name, args)
     return false
 end)
 
+-- roll Heroic after the game does, because Chaos is a little different
+modutil.mod.Path.Wrap("SetTransformingTraitsOnLoot", function(base, lootData, upgradeChoiceData)
+    base(lootData, upgradeChoiceData)
+    if config.ChaosRarity ~= true then return end
+    local heroic = (lootData.RarityChances or {}).Heroic or 0
+    if heroic <= 0 then return end
+    for _, option in ipairs(lootData.UpgradeOptions or {}) do
+        local levels = game.TraitData[option.ItemName].RarityLevels
+        if option.Rarity ~= "Heroic" and levels and levels.Heroic and game.RandomChance(heroic) then
+            option.Rarity = "Heroic"
+        end
+    end
+end)
+
 modutil.mod.Path.Wrap("GetRarityChances", function(base, loot)
     -- in the real code, Daddy appears to inadvertently use BoonData rarity despite having his own rarity table and roll order. possibly a bug
     if loot.Name == 'NPC_Hades_Field_01' and config.HadesRarity == false then return DefaultHadesRarity end

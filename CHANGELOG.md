@@ -4,9 +4,14 @@
 
 ## Fixed
 
-- add rarity for athena, also allowing perfect rolls
+- fixed rarity for athena, also allowing perfect rolls
 - remove artemis checkbox
-- add an indicator of which gods are affected by the slider
+- chaos can now go above epic
+
+## Added
+- added an indicator of which gods are affected by the slider
+- added clarifying tooltips for god checkboxes
+
 
 ## [1.1.0] - 2025-12-06
 

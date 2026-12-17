@@ -147,6 +147,11 @@ function drawMenu()
         previousConfig.HermesRarity = value
         adjustRarityValues()
     end
+    rom.ImGui.SameLine()
+    rom.ImGui.TextDisabled("(?)")
+    if rom.ImGui.IsItemHovered() then
+        rom.ImGui.SetTooltip("Hermes has a separate set of rarity chances, lower than other gods")
+    end
 
     value, checked = rom.ImGui.Checkbox("Apply to Hades",
         config.HadesRarity)
@@ -155,13 +160,23 @@ function drawMenu()
         previousConfig.HadesRarity = value
         adjustRarityValues()
     end
+    rom.ImGui.SameLine()
+    rom.ImGui.TextDisabled("(?)")
+    if rom.ImGui.IsItemHovered() then
+        rom.ImGui.SetTooltip("Hades forces Common rarity by default")
+    end
 
-    value, checked = rom.ImGui.Checkbox("Apply to Chaos (Max Epic)",
+    value, checked = rom.ImGui.Checkbox("Apply to Chaos",
         config.ChaosRarity)
     if checked and value ~= previousConfig.ChaosRarity then
         config.ChaosRarity = value
         previousConfig.ChaosRarity = value
         adjustRarityValues()
+    end
+    rom.ImGui.SameLine()
+    rom.ImGui.TextDisabled("(?)")
+    if rom.ImGui.IsItemHovered() then
+        rom.ImGui.SetTooltip("Chaos has a separate set of rarity chances, higher than other Gods")
     end
 
     -- this appears to be problematic
