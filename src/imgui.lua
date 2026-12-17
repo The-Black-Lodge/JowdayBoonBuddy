@@ -11,9 +11,7 @@ local previousConfig = {
     DuoChance = nil,
     ReplaceChance = nil,
     HermesRarity = nil,
-    ArtemisRarity = nil,
     HadesRarity = nil,
-    AthenaRarity = nil,
     ChaosRarity = nil
 }
 
@@ -132,6 +130,16 @@ function drawMenu()
         adjustRarityValues()
     end
 
+    rom.ImGui.TextDisabled("Affected Gods (?)")
+    if rom.ImGui.IsItemHovered() then
+        rom.ImGui.BeginTooltip()
+        for _, god in ipairs(getAffectedGods()) do
+            local color = game.Color[god.Color] or game.Color.White
+            rom.ImGui.TextColored(color[1] / 255, color[2] / 255, color[3] / 255, 1, god.Name)
+        end
+        rom.ImGui.EndTooltip()
+    end
+
     value, checked = rom.ImGui.Checkbox("Apply to Hermes",
         config.HermesRarity)
     if checked and value ~= previousConfig.HermesRarity then
@@ -140,27 +148,11 @@ function drawMenu()
         adjustRarityValues()
     end
 
-    value, checked = rom.ImGui.Checkbox("Apply to Artemis",
-        config.ArtemisRarity)
-    if checked and value ~= previousConfig.ArtemisRarity then
-        config.ArtemisRarity = value
-        previousConfig.ArtemisRarity = value
-        adjustRarityValues()
-    end
-
     value, checked = rom.ImGui.Checkbox("Apply to Hades",
         config.HadesRarity)
     if checked and value ~= previousConfig.HadesRarity then
         config.HadesRarity = value
         previousConfig.HadesRarity = value
-        adjustRarityValues()
-    end
-
-    value, checked = rom.ImGui.Checkbox("Apply to Athena",
-        config.AthenaRarity)
-    if checked and value ~= previousConfig.AthenaRarity then
-        config.AthenaRarity = value
-        previousConfig.AthenaRarity = value
         adjustRarityValues()
     end
 
@@ -190,10 +182,8 @@ function drawMenu()
         config.DuoChance = DefaultBoonRarity.Duo * 100
         config.ReplaceChance = DefaultReplaceChance * 100
         config.HermesRarity = false
-        config.ArtemisRarity = false
         config.ChaosRarity = false
         config.HadesRarity = false
-        config.AthenaRarity = false
         config.NewSaveOverride = false
         
         -- Update previous config values to match reset values
@@ -205,10 +195,8 @@ function drawMenu()
         previousConfig.DuoChance = config.DuoChance
         previousConfig.ReplaceChance = config.ReplaceChance
         previousConfig.HermesRarity = config.HermesRarity
-        previousConfig.ArtemisRarity = config.ArtemisRarity
         previousConfig.ChaosRarity = config.ChaosRarity
         previousConfig.HadesRarity = config.HadesRarity
-        previousConfig.AthenaRarity = config.AthenaRarity
 
         adjustRarityValues()
     end

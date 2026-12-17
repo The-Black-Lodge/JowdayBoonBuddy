@@ -17,8 +17,6 @@ function getDefaults()
     DefaultBoonRarity = game.ShallowCopyTable(game.HeroData.BoonData.RarityChances)
     DefaultHermesRarity = game.ShallowCopyTable(game.HeroData.HermesData.RarityChances)
     DefaultReplaceChance = game.HeroData.BoonData.ReplaceChance
-    DefaultArtemisRarity = game.ShallowCopyTable(game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityChances)
-    DefaultArtemisRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityRollOrder)
     DefaultHadesRarity = game.ShallowCopyTable(game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityChances)
     DefaultHadesRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityRollOrder)
     DefaultAthenaRollOrder = game.ShallowCopyTable(game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder)
@@ -131,9 +129,7 @@ function public.adjustRarityValues()
 
     -- apply MinimumRarity overrides
     local hermes = config.HermesRarity
-    local artemis = config.ArtemisRarity
     local hades = config.HadesRarity
-    local athena = config.AthenaRarity
     local chaos = config.ChaosRarity
 
     local rarityTable = {}
@@ -183,7 +179,10 @@ function public.adjustRarityValues()
     game.TraitRarityData.BoonRarityRollOrder = rarityOrder
     game.TraitRarityData.BoonRarityReverseRollOrder = reverseOrder
     --game.TraitRarityData.RarityUpgradeOrder = upgradeOrder
+    -- artemis and athena always use BoonData chances, so the sliders already apply to them
+    -- their orders only decide which rarities can roll
     game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityRollOrder = rarityOrder
+    game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder = athenaOrder
     -- this seems to be ignored currently, but putting it here anyway
     game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityRollOrder = rarityOrder
 
@@ -201,13 +200,6 @@ function public.adjustRarityValues()
     else
         game.HeroData.HermesData.RarityChances = game.ShallowCopyTable(DefaultHermesRarity)
     end
-    if artemis == true then
-        game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityChances = rarityTable
-    else
-        game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityChances = game.ShallowCopyTable(DefaultArtemisRarity)
-        game.UnitSetData.NPC_Artemis.NPC_Artemis_Field_01.RarityRollOrder = game.ShallowCopyTable(
-        DefaultArtemisRollOrder)
-    end
     -- this doesn't do anything currently - see the GetRarityChances wrap
     if hades == true then
         game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityChances = rarityTable
@@ -215,16 +207,42 @@ function public.adjustRarityValues()
         game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityChances = game.ShallowCopyTable(DefaultHadesRarity)
         game.UnitSetData.NPC_Hades.NPC_Hades_Field_01.RarityRollOrder = game.ShallowCopyTable(DefaultHadesRollOrder)
     end
-    if athena == true then
-        game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder = athenaOrder
-    else
-        game.UnitSetData.NPC_Athena.NPC_Athena_01.RarityRollOrder = game.ShallowCopyTable(DefaultAthenaRollOrder)
-    end
     if chaos == true then
         game.LootSetData.Chaos.TrialUpgrade.BoonRaritiesOverride = rarityTable
     else
         game.LootSetData.Chaos.TrialUpgrade.BoonRaritiesOverride = game.ShallowCopyTable(DefaultChaosRarity)
     end
+end
+
+-- gods whose boons use the rarity sliders. Color is a key in game.Color (same as DamageMeter)
+-- gods with a Config key are only affected when that option is on
+local rarityGods = {
+    { Name = "Aphrodite", Color = "AphroditeDamage" },
+    { Name = "Apollo", Color = "ApolloDamageLight" },
+    { Name = "Ares", Color = "AresDamageLight" },
+    { Name = "Artemis", Color = "ArtemisDamage" },
+    { Name = "Athena", Color = "AthenaDamageLight" },
+    { Name = "Chaos", Color = "ChaosVoice", Config = "ChaosRarity" },
+    { Name = "Demeter", Color = "DemeterDamage" },
+    { Name = "Dionysus", Color = "DionysusDamage" },
+    { Name = "Hades", Color = "HadesVoice", Config = "HadesRarity" },
+    { Name = "Hephaestus", Color = "HephaestusDamage" },
+    { Name = "Hera", Color = "HeraDamage" },
+    { Name = "Hermes", Color = "HermesVoice", Config = "HermesRarity" },
+    { Name = "Hestia", Color = "HestiaDamageLight" },
+    { Name = "Poseidon", Color = "PoseidonDamage" },
+    { Name = "Zeus", Color = "ZeusDamageLight" },
+}
+
+function getAffectedGods()
+    local gods = {}
+    for _, god in ipairs(rarityGods) do
+        if god.Config == nil or config[god.Config] == true then
+            table.insert(gods, god)
+        end
+    end
+    table.sort(gods, function(a, b) return a.Name < b.Name end)
+    return gods
 end
 
 function revertDefaultRarity()

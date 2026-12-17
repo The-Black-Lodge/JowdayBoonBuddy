@@ -18,9 +18,7 @@ return {
   OnlyApplyInfusionChanceWhenActivated = true,
   HermesRarity = false,
   NewSaveOverride = false,
-  ArtemisRarity = false,
   HadesRarity = false,
-  AthenaRarity = false,
   ChaosRarity = false
 }, {
   AlwaysAllowed = "Ignore all requirements (Book of Shadows, Insight Into Offerings)",
@@ -38,8 +36,6 @@ return {
   OnlyOfferInfusionWhenActivated = "Only offer Infusion boon if it would be activated. Default: false",
   OnlyApplyInfusionChanceWhenActivated = "% Chance only applies after Infusion boon would be activated. Default: true",
   NewSaveOverride = "Removes the forced Common rarity from new saves. Default: false",
-  ArtemisRarity = "Apply rarity chances to Artemis boons. Default: false",
   HadesRarity = "Apply rarity chances to Hades boons. Default: false",
-  AthenaRarity = "Apply rarity chances to Athena boons. Default: false",
   ChaosRarity = "Apply rarity chances to Chaos boons. Default: false"
 }
