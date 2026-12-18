@@ -1,10 +1,6 @@
 # Boon Buddy
 ## Configure boon rarity in-game!
-![BoonBuddy](https://github.com/The-Black-Lodge/JowdayBoonBuddy/assets/7319207/0b4c2a0b-0e5c-48cb-b1e4-a9efd0a680b2)
-
-## Display banned boons!
-When viewing the boon list, boons that have been banned by the Vow of Forsaking will have red text.
-![BanDisplay](https://github.com/The-Black-Lodge/JowdayBoonBuddy/assets/7319207/e498c3b2-1e70-41b1-aee1-cbbe273eb0c5)
+<img width="531" height="987" alt="image" src="https://github.com/user-attachments/assets/d18759b6-fe9f-4f5f-b07c-9729d3ea83ee" />
 
 ## Always allow Book of Shadows during boon selection
 This mod disables the requirements for the **Offerings** button by default.
