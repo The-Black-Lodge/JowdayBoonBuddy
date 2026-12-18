@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-18
+
 ## Fixed
 
 - fixed rarity for athena, also allowing perfect rolls
@@ -191,7 +193,8 @@
 
 - When accepting a God boon, allows you to view the Book of Shadows entry. Requires the Insight into Offerings incantation to be unlocked.
 
-[unreleased]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.1.0...HEAD
+[unreleased]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.1.2...HEAD
+[1.1.2]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.1.0...1.1.2
 [1.1.0]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.0.2...1.1.0
 [1.0.2]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.0.1...1.0.2
 [1.0.1]: https://github.com/The-Black-Lodge/JowdayBoonBuddy/compare/1.0.0...1.0.1
